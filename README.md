@@ -22,6 +22,7 @@ Silverweave is a modular PHP framework designed to provide consistent foundation
 
 - [HTTP](docs/modules/http.md)
 - [Routing](docs/modules/routing.md)
+- [Middleware](docs/modules/middleware.md)
 
 ## Development
 
