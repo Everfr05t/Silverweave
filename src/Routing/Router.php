@@ -17,14 +17,18 @@ final class Router
 {
     use RouteRegistrarTrait;
 
-    /** @var list<Route> */
-    private array $routes = [];
-
     /** @var array<string, Route> */
     private array $namedRoutes = [];
 
     /** @var array<string, true> */
     private array $routeSignatures = [];
+
+    private readonly RouteIndex $index;
+
+    public function __construct()
+    {
+        $this->index = new RouteIndex();
+    }
 
     public function add(Route $route): void
     {
@@ -38,14 +42,12 @@ final class Router
             throw new InvalidArgumentException('Duplicate route: '. $route->method() . ' ' . $route->path());
         }
 
-        $this->routes[] = $route;
+        $this->index->add($route);
         $this->routeSignatures[$signature] = true;
 
         if ($name !== null) {
             $this->namedRoutes[$name] = $route;
         }
-
-        usort($this->routes, RoutePrecedence::compare(...));
     }
 
     /**
@@ -118,24 +120,18 @@ final class Router
      */
     public function allowedMethods(string $path): array
     {
-        $methods = [];
-
-        foreach ($this->routes as $route) {
-            if ($route->matchParameters($path) === null) {
-                continue;
-            }
-
-            $methods[] = $route->method();
+        $methods = $this->index->methodsForPath($path);
+        if ($methods === []) {
+            return [];
         }
 
         if (in_array(HttpMethod::GET->value, $methods, true)) {
             $methods[] = HttpMethod::HEAD->value;
         }
-        if ($methods !== []) {
-            $methods[] = HttpMethod::OPTIONS->value;
-        }
 
-        $methods = array_unique($methods);
+        $methods[] = HttpMethod::OPTIONS->value;
+
+        $methods = array_values(array_unique($methods));
         sort($methods, SORT_STRING);
 
         return $methods;
@@ -143,44 +139,28 @@ final class Router
 
     private function resolveForMethod(Request $request, string $method): ?RouteMatch
     {
-        foreach ($this->routes as $route) {
-            if ($route->method() !== $method) {
-                continue;
-            }
-
-            $parameters = $route->matchParameters($request->path());
-            if ($parameters === null) {
-                continue;
-            }
-
-            return new RouteMatch($route, $parameters);
-        }
-
-        return null;
+        return $this->index->resolve($method, $request->path());
     }
 
     private function resolveAutomaticOptions(Request $request): ?RouteMatch
     {
         $path = $request->path();
+        $match = $this->index->resolveAny($path);
 
-        foreach ($this->routes as $route) {
-            $parameters = $route->matchParameters($path);
-            if ($parameters === null) {
-                continue;
-            }
-
-            $allow = implode(', ', $this->allowedMethods($path));
-
-            $optionsRoute = new Route(
-                HttpMethod::OPTIONS,
-                $route->path(),
-                static fn (Request $request): Response => Response::noContent()->withHeader('Allow', $allow),
-                constraints: $route->constraints()
-            );
-
-            return new RouteMatch($optionsRoute, $parameters);
+        if ($match === null) {
+            return null;
         }
 
-        return null;
+        $route = $match->route();
+        $allow = implode(', ', $this->allowedMethods($path));
+
+        $optionsRoute = new Route(
+            HttpMethod::OPTIONS,
+            $route->path(),
+            static fn (Request $request): Response => Response::noContent()->withHeader('Allow', $allow),
+            constraints: $route->constraints()
+        );
+
+        return new RouteMatch($optionsRoute, $match->parameters());
     }
 }
