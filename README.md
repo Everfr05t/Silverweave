@@ -1,5 +1,9 @@
 # Silverweave
 
+[![Latest Version](https://img.shields.io/packagist/v/everfrost/silverweave)](https://packagist.org/packages/everfrost/silverweave)
+[![PHP Version](https://img.shields.io/badge/PHP-8.4%2B-blue)](https://www.php.net/)
+[![License](https://img.shields.io/badge/License-MPL--2.0-blue)](LICENSE)
+
 Silverweave is a modular PHP framework designed to provide consistent foundation for applications within the Everfrost ecosystem.
 
 ## Objectives
@@ -44,6 +48,17 @@ composer check
 ## Project Status
 
 Silverweave is currently under initial development.
+
+## Installation
+
+Install Silverweave using Composer:
+
+```bash
+composer require everfrost/silverweave:0.1.0-alpha.1
+```
+
+Silverweave is currently in alpha development.
+Public APIs may change before the first stable release.
 
 ## License
 

@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to Silverweave will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0-alpha.1] - Firstweave 2026-12-22
+
+### Added
+
+- Immutable HTTP request and response abstractions.
+- Typed HTTP methods and status codes.
+- Case-insensitive and multi-valued HTTP headers.
+- JSON request body decoding and validation.
+- Cookie and uploaded file management.
+- Binary, file download, and streamed responses.
+- Native HTTP response emission.
+- Static and dynamic route matching.
+- Named routes and URL generation.
+- Optional route parameters and constraints.
+- Nested route groups.
+- Automatic HEAD and OPTIONS handling.
+- Global and route-level middleware pipelines.
+- Centralized exception mapping.
+- JSON and HTML error renderers.
+- Application kernel and HTTP application lifecycle.
+- Unit and integration tests.
+- Documentation for all implemented modules.
+
+### Changed
+
+- Renamed Everfrost Framework to Silverweave.
+- Centralized HTTP method normalization and validation.
+- Aligned query parameter access with request body access.
+
+### Fixed
+
+- Case-insensitive HTTP header replacement.
+- Preservation of multi-valued headers during request modifications.
+- Preservation of explicit null query parameter values.
+- Validation of route names.
+- Invalid incoming HTTP methods now produce HTTP 400 responses.
+
+[Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.1...main
+[0.1.0-alpha.1]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.1
