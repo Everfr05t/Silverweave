@@ -1,7 +1,7 @@
 # HTTP Module
 
 The HTTP module provides the foundational request and response
-abstractions of Everfrost Framework.
+abstractions of Silverweave.
 
 It is designed to be lightweight, immutable, extensible, and
 independent of application-specific business logic.

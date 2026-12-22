@@ -8,7 +8,7 @@
     failOnRisky="true"
 >
     <testsuites>
-        <testsuite name="Everfrost Framework">
+        <testsuite name="Silverweave">
             <directory>tests</directory>
         </testsuite>
     </testsuites>
