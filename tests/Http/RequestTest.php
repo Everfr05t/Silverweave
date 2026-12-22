@@ -207,4 +207,15 @@ final class RequestTest extends TestCase
         self::assertSame($file, $modified->file('document'));
         self::assertSame($request->files(), $modified->files());
     }
+
+    public function testItPreservesExplicitNullQueryValues(): void
+    {
+        $request = new Request(
+            method: HttpMethod::GET,
+            path: '/',
+            query: ['filter' => null]
+        );
+
+        self::assertNull($request->query('filter', 'default'));
+    }
 }

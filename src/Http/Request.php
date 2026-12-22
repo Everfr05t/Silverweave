@@ -45,7 +45,7 @@ final readonly class Request
 
     public function query(string $key, mixed $default = null): mixed
     {
-        return $this->query[$key] ?? $default;
+        return array_key_exists($key, $this->query) ? $this->query[$key] : $default;
     }
 
     public function input(string|int $key, mixed $default = null): mixed
