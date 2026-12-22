@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Everfrost\Silverweave\Tests\Error;
 
 use Everfrost\Silverweave\Error\ExceptionMapper;
+use Everfrost\Silverweave\Http\Exception\InvalidHttpMethodException;
 use Everfrost\Silverweave\Http\Exception\InvalidJsonBodyException;
 use Everfrost\Silverweave\Http\Exception\RequestBodyTooLargeException;
 use Everfrost\Silverweave\Routing\Exception\MethodNotAllowedException;
@@ -83,5 +84,14 @@ final class ExceptionMapperTest extends TestCase
             ],
             $error->debugDetails()
         );
+    }
+
+    public function testItMapsInvalidHttpMethodsToBadRequest(): void
+    {
+        $mapper = new ExceptionMapper();
+
+        $details = $mapper->map(new InvalidHttpMethodException());
+
+        self::assertSame(400, $details->status());
     }
 }

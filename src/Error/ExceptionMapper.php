@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Everfrost\Silverweave\Error;
 
+use Everfrost\Silverweave\Http\Exception\InvalidHttpMethodException;
 use Everfrost\Silverweave\Http\Exception\InvalidJsonBodyException;
 use Everfrost\Silverweave\Http\Exception\RequestBodyTooLargeException;
 use Everfrost\Silverweave\Routing\Exception\MethodNotAllowedException;
@@ -27,6 +28,8 @@ final readonly class ExceptionMapper
                 new ErrorDetails(405, 'Method Not Allowed', headers: ['Allow' => $exception->allowHeader()]),
             $exception instanceof RequestBodyTooLargeException =>
                 new ErrorDetails(413, 'Request body too large'),
+            $exception instanceof InvalidHttpMethodException =>
+                new ErrorDetails(400, 'Invalid HTTP request method'),
             default => $this->internalServerError($exception)
         };
     }

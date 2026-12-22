@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Everfrost\Silverweave\Tests\Http;
 
+use Everfrost\Silverweave\Http\Exception\InvalidHttpMethodException;
 use Everfrost\Silverweave\Http\Exception\InvalidJsonBodyException;
 use Everfrost\Silverweave\Http\Exception\RequestBodyTooLargeException;
 use Everfrost\Silverweave\Http\RequestFactory;
@@ -227,5 +228,17 @@ final class RequestFactoryTest extends TestCase
         self::assertNotNull($file);
         self::assertSame('contract.pdf', $file->clientFilename());
         self::assertTrue($request->hasFile('document'));
+    }
+
+    public function testItRejectsInvalidHttpRequestMethods(): void
+    {
+        $this->expectException(InvalidHttpMethodException::class);
+
+        (new RequestFactory())->fromArrays(
+            server: [
+                'REQUEST_METHOD' => 'GET POST',
+                'REQUEST_URI' => '/'
+            ]
+        );
     }
 }

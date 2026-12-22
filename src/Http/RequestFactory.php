@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Everfrost\Silverweave\Http;
 
+use Everfrost\Silverweave\Http\Exception\InvalidHttpMethodException;
 use Everfrost\Silverweave\Http\Exception\InvalidJsonBodyException;
 use Everfrost\Silverweave\Http\Exception\RequestBodyTooLargeException;
 use Everfrost\Silverweave\Http\Upload\UploadedFileFactory;
@@ -46,6 +47,10 @@ final class RequestFactory
         array $files = []
     ): Request {
         $method = $this->serverString($server, 'REQUEST_METHOD', 'GET');
+        if (!HttpMethod::isValid($method)) {
+            throw new InvalidHttpMethodException('Invalid HTTP request method.');
+        }
+
         $requestUri = $this->serverString($server, 'REQUEST_URI', '/');
         $path = parse_url($requestUri, PHP_URL_PATH);
 
