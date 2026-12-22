@@ -8,6 +8,8 @@ use Everfrost\Silverweave\Http\Upload\UploadedFile;
 
 final readonly class Request
 {
+    private string $method;
+
     private HeaderBag $headers;
 
     /**
@@ -19,7 +21,7 @@ final readonly class Request
      * @param array<array-key, list<UploadedFile>> $files
      */
     public function __construct(
-        private string|HttpMethod $method,
+        string|HttpMethod $method,
         private string $path,
         private array $query = [],
         private array $body = [],
@@ -28,14 +30,13 @@ final readonly class Request
         private array $cookies = [],
         private array $files = []
     ) {
+        $this->method = HttpMethod::validate($method);
         $this->headers = new HeaderBag($headers);
     }
 
     public function method(): string
     {
-        return $this->method instanceof HttpMethod
-            ? $this->method->value
-            : strtoupper($this->method);
+        return $this->method;
     }
 
     public function path(): string
@@ -119,9 +120,7 @@ final readonly class Request
 
     public function isMethod(string|HttpMethod $method): bool
     {
-        $value = $method instanceof HttpMethod ? $method->value : strtoupper($method);
-
-        return $this->method() === $value;
+        return $this->method === HttpMethod::normalize($method);
     }
 
     public function isSafe(): bool

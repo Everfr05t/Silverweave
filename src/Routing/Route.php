@@ -33,7 +33,7 @@ final readonly class Route
         array $constraints = [],
         private ?string $name = null
     ) {
-        $this->method = self::normalizeMethod($method);
+        $this->method = HttpMethod::validate($method);
         $this->middlewares = $middlewares;
 
         $this->validate();
@@ -100,21 +100,13 @@ final readonly class Route
 
     public function matches(string|HttpMethod $method, string $path): bool
     {
-        return $this->method() === self::normalizeMethod($method)
+        return $this->method === HttpMethod::normalize($method)
             && $this->pattern->match($path) !== null;
-    }
-
-    private static function normalizeMethod(string|HttpMethod $method): string
-    {
-        return $method instanceof HttpMethod ? $method->value : strtoupper($method);
     }
 
     private function validate(): void
     {
-        if (preg_match('/\A[!#$%&\'*+.^_`|~0-9A-Za-z-]+\z/', $this->method) !== 1) {
-            throw new InvalidArgumentException('Invalid route HTTP method.');
-        }
-        if ($this->name !== null && preg_match('~\A[A-Za-z_][A-Za-z0-98.-]*\z~', $this->name) !== 1) {
+        if ($this->name !== null && preg_match('~\A[A-Za-z_][A-Za-z0-9_.-]*\z~', $this->name) !== 1) {
             throw new InvalidArgumentException('Invalid route name.');
         }
     }

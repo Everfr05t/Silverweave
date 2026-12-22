@@ -218,4 +218,11 @@ final class RequestTest extends TestCase
 
         self::assertNull($request->query('filter', 'default'));
     }
+
+    public function testItRejectsInvalidHttpMethods(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new Request('GET POST', '/');
+    }
 }

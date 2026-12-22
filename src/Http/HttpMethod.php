@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Everfrost\Silverweave\Http;
 
+use InvalidArgumentException;
+
 enum HttpMethod: string
 {
     case GET = 'GET';
@@ -34,5 +36,24 @@ enum HttpMethod: string
             self::DELETE => true,
             default => false,
         };
+    }
+
+    public static function normalize(string|self $method): string
+    {
+        return $method instanceof self ? $method->value : strtoupper($method);
+    }
+
+    public static function isValid(string|self $method): bool
+    {
+        return preg_match('/\A[!#$%&\'*+.^_`|~0-9A-Za-z-]+\z/', self::normalize($method)) === 1;
+    }
+
+    public static function validate(string|self $method): string
+    {
+        if (!self::isValid($method)) {
+            throw new InvalidArgumentException('Invalid HTTP method.');
+        }
+
+        return self::normalize($method);
     }
 }

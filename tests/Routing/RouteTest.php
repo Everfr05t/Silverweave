@@ -113,7 +113,7 @@ final class RouteTest extends TestCase
     public function testItRejectsInvalidHttpMethods(string $method): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessageIs('Invalid route HTTP method.');
+        $this->expectExceptionMessageIs('Invalid HTTP method.');
 
         new Route(
             $method,
@@ -239,5 +239,17 @@ final class RouteTest extends TestCase
             static fn (Request $request): Response => Response::text('OK'),
             name: 'invalid route'
         );
+    }
+
+    public function testItSupportsUnderscoresInRouteName(): void
+    {
+        $route = new Route(
+            HttpMethod::GET,
+            '/projects',
+            static fn (Request $request): Response => Response::noContent(),
+            name: 'projects.list_all'
+        );
+
+        self::assertSame('projects.list_all', $route->name());
     }
 }

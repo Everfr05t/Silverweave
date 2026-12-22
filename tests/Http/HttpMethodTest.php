@@ -38,4 +38,29 @@ final class HttpMethodTest extends TestCase
         self::assertFalse(HttpMethod::PATCH->isIdempotent());
         self::assertFalse(HttpMethod::CONNECT->isIdempotent());
     }
+
+    public function testItNormalizesHttpMethods(): void
+    {
+        self::assertSame('GET', HttpMethod::normalize('get'));
+        self::assertSame('POST', HttpMethod::normalize(HttpMethod::POST));
+        self::assertSame('PROPFIND', HttpMethod::normalize('propfind'));
+    }
+
+    public function testItValidatesHttpMethodTokens(): void
+    {
+        self::assertTrue(HttpMethod::isValid(HttpMethod::GET));
+        self::assertTrue(HttpMethod::isValid('PROPFIND'));
+        self::assertTrue(HttpMethod::isValid('CUSTOM-METHOD'));
+
+        self::assertFalse(HttpMethod::isValid(''));
+        self::assertFalse(HttpMethod::isValid('GET POST'));
+        self::assertFalse(HttpMethod::isValid("GET\r\n"));
+    }
+
+    public function testItRejectsInvalidHttpMethods(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        HttpMethod::validate('GET POST');
+    }
 }
