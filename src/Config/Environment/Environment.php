@@ -11,10 +11,22 @@ use InvalidArgumentException;
 final readonly class Environment implements EnvironmentInterface
 {
     /**
+     * @var array<string, string> $variables
+     */
+    private array $variables;
+
+    /**
      * @param array<string, string> $variables
      */
-    public function __construct(private array $variables = [])
+    public function __construct(array $variables = [])
     {
+        $snapshot = [];
+
+        foreach ($variables as $name => $value) {
+            $snapshot[$name] = $value;
+        }
+
+        $this->variables = $snapshot;
     }
 
     /**

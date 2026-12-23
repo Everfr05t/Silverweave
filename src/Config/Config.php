@@ -15,6 +15,7 @@ final readonly class Config implements ConfigInterface
      */
     public function __construct(private array $values = [])
     {
+        ConfigValues::validate($values);
     }
 
     public function has(string $key): bool

@@ -16,6 +16,9 @@ final class ConfigMerger
         $result = [];
 
         foreach ($sources as $source) {
+
+            ConfigValues::validate($source);
+
             foreach ($source as $key => $value) {
                 $result[$key] = $this->mergeValue($result[$key] ?? null, $value);
             }

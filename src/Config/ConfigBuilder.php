@@ -24,6 +24,8 @@ final class ConfigBuilder
      */
     public function add(array $values): self
     {
+        ConfigValues::validate($values);
+
         $this->sources[] = $values;
 
         return $this;
