@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Immutable application configuration and nested key access.
+- Strictly typed configuration getters.
+- Environment variable abstraction and typed conversion.
+- PHP configuration file and directory loaders.
+- Recursive configuration merging and source composition.
+- Runtime environment resolution.
+- Configuration value validation and reference isolation.
+- Configuration unit and integration tests.
+- Configuration module documentation.
+
 ## [0.1.0-alpha.1] - Firstweave 2026-12-22
 
 ### Added
