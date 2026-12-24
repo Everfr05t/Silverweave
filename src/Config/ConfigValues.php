@@ -24,7 +24,7 @@ final class ConfigValues
     /**
      * @param array<array-key, mixed> $values
      */
-    public static function validateArray(array $values, bool $root): void
+    private static function validateArray(array $values, bool $root): void
     {
         foreach ($values as $key => $value) {
             if ($root && !is_string($key)) {
