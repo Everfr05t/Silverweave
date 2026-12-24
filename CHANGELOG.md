@@ -18,6 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configuration value validation and reference isolation.
 - Configuration unit and integration tests.
 - Configuration module documentation.
+- PSR-11 compatible dependency injection container.
+- Immutable class, factory, and instance service definitions.
+- Explicit service registration and lazy resolution.
+- Shared and transient service lifetimes.
+- Constructor autowiring and interface-based dependency injection.
+- Circular dependency detection with complete resolution paths.
+- Container unit and integration tests.
+- Container module documentation.
+
+### Changed
+
+- Separated unit and integration test suites.
 
 ## [0.1.0-alpha.1] - Firstweave 2026-12-22
 
