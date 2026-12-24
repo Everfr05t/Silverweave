@@ -6,11 +6,12 @@ namespace Everfrost\Silverweave\Container;
 
 use Everfrost\Silverweave\Container\Exception\CircularDependencyException;
 use Everfrost\Silverweave\Container\Exception\ServiceResolutionException;
-use ReflectionClass;
 use Throwable;
 
 final class Container implements ContainerInterface
 {
+    private readonly Autowirer $autowirer;
+
     private readonly ServiceRegistry $registry;
 
     /**
@@ -26,6 +27,7 @@ final class Container implements ContainerInterface
     public function __construct(ServiceRegistry $registry = new ServiceRegistry())
     {
         $this->registry = clone $registry;
+        $this->autowirer = new Autowirer();
     }
 
     public function has(string $id): bool
@@ -102,26 +104,6 @@ final class Container implements ContainerInterface
 
     private function instantiate(string $className): object
     {
-        if (!class_exists($className)) {
-            throw new ServiceResolutionException(
-                sprintf('Service class "%s" does not exist.', $className)
-            );
-        }
-
-        $reflection = new ReflectionClass($className);
-        if (!$reflection->isInstantiable()) {
-            throw new ServiceResolutionException(
-                sprintf('Service class "%s" is not instantiable.', $className)
-            );
-        }
-
-        $constructor = $reflection->getConstructor();
-        if ($constructor !== null && $constructor->getNumberOfRequiredParameters() > 0) {
-            throw new ServiceResolutionException(
-                sprintf('Service class "%s" requires constructor arguments.', $className)
-            );
-        }
-
-        return $reflection->newInstance();
+        return $this->autowirer->instantiate($className, $this);
     }
 }

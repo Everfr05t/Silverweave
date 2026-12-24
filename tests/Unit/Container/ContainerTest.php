@@ -131,7 +131,7 @@ final class ContainerTest extends TestCase
         $container = new Container($registry);
 
         $this->expectException(ServiceResolutionException::class);
-        $this->expectExceptionMessageIsOrContains('requires constructor arguments');
+        $this->expectExceptionMessageIsOrContains('Cannot autowire parameter');
 
         $container->get('service');
     }
