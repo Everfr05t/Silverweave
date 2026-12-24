@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - Firstweave 2026-12-24
+
 ### Added
 
 - Immutable application configuration and nested key access.
@@ -70,3 +72,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.1...main
 [0.1.0-alpha.1]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.1
+[0.1.0-alpha.2]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.2

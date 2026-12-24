@@ -56,7 +56,7 @@ Silverweave is currently under initial development.
 Install Silverweave using Composer:
 
 ```bash
-composer require everfrost/silverweave:0.1.0-alpha.1
+composer require everfrost/silverweave:0.1.0-alpha.2
 ```
 
 Silverweave is currently in alpha development.
