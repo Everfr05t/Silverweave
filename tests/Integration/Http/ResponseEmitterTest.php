@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Everfrost\Silverweave\Tests\Unit\Http;
+namespace Everfrost\Silverweave\Tests\Integration\Http;
 
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -28,7 +28,7 @@ final class ResponseEmitterTest extends TestCase
 
         self::$address = $address;
 
-        $router = dirname(__DIR__) .'/Fixtures/Http/response-emitter-router.php';
+        $router = dirname(__DIR__, 2) . '/Fixtures/Http/response-emitter-router.php';
 
         $nullDevice = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
 
@@ -42,7 +42,7 @@ final class ResponseEmitterTest extends TestCase
                 2 => ['file', $nullDevice, 'a']
             ],
             $pipes,
-            dirname(__DIR__, 2)
+            dirname(__DIR__, 3)
         );
         if ($process === false) {
             throw new RuntimeException('Unable to start the HTTP test server.');
