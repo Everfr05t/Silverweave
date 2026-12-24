@@ -50,7 +50,7 @@ final class ServiceRegistry
         return array_values($this->definitions);
     }
 
-    public function key(string $id): string
+    private function key(string $id): string
     {
         return ':' . $id;
     }

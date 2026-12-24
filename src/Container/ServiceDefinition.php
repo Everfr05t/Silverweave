@@ -12,7 +12,7 @@ final readonly class ServiceDefinition
     /**
      * @param (Closure(ContainerInterface): mixed)|null $factory
      */
-    public function __construct(
+    private function __construct(
         private string $id,
         private ServiceLifetime $lifetime,
         private ?string $className = null,
