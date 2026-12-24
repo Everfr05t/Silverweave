@@ -20,7 +20,7 @@ final class Container implements ContainerInterface
     private array $sharedInstances = [];
 
     /**
-     * @var array<string, true>
+     * @var array<string, string>
      */
     private array $resolving = [];
 
@@ -45,12 +45,13 @@ final class Container implements ContainerInterface
         }
 
         if (isset($this->resolving[$key])) {
-            throw new CircularDependencyException(
-                sprintf('Circular dependency detected while resolving service "%s".', $id)
-            );
+            $path = array_values($this->resolving);
+            $path[] = $id;
+
+            throw CircularDependencyException::fromPath($path);
         }
 
-        $this->resolving[$key] = true;
+        $this->resolving[$key] = $id;
 
         try {
             $instance = $this->resolve($definition);
