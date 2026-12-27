@@ -1,0 +1,45 @@
+{
+    "src/main.ts": {
+        "file": "assets/main-a123.js",
+        "src": "src/main.ts",
+        "isEntry": true,
+        "css": [
+            "assets/main-b456.css"
+        ],
+        "assets": [
+            "assets/logo-c789.webp"
+        ],
+        "imports": [
+            "_shared.js"
+        ],
+        "dynamicImports": [
+            "src/modal.ts"
+        ]
+    },
+    "_shared.js": {
+        "file": "assets/shared-d123.js",
+        "css": [
+            "assets/shared-e456.css"
+        ],
+        "imports": [
+            "_nested.js"
+        ]
+    },
+    "_nested.js": {
+        "file": "assets/nested-f789.js"
+    },
+    "src/modal.ts": {
+        "file": "assets/modal-g123.js",
+        "isDynamicEntry": true,
+        "css": [
+            "assets/modal-h456.css"
+        ]
+    },
+    "src/theme.scss": {
+        "file": "assets/theme-i789.css",
+        "isEntry": true
+    },
+    "src/images/logo.webp": {
+        "file": "assets/logo-c789.webp"
+    }
+}
