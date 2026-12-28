@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optional asset service registration and configuration integration.
 - Assets unit and integration tests.
 - Assets module documentation.
+- Optional standard HTTP application service registration.
+- Customizable application service definitions through the Container.
+- Application service provider unit and integration tests.
 
 ## [0.1.0-alpha.2] - Firstweave 2026-12-24
 

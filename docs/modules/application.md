@@ -256,6 +256,76 @@ Expected results for the quick-start example:
 
 Stop the temporary server with Ctrl+C. This is a local development smoke test rather than a production deployment configuration.
 
+## Container Integration
+
+The optional `ApplicationServiceProvider` registers standard
+HTTP application services in a `ServiceRegistry`.
+
+```php
+use Everfrost\Silverweave\Application\HttpApplication;
+use Everfrost\Silverweave\Container\Container;
+use Everfrost\Silverweave\Container\ServiceRegistry;
+use Everfrost\Silverweave\Integration\Application\ApplicationServiceProvider;
+
+$registry = new ServiceRegistry();
+
+(new ApplicationServiceProvider())->register($registry);
+
+$container = new Container($registry);
+
+$application = $container->get(HttpApplication::class);
+```
+
+### Registered Services
+
+| Service identifier | Implementation |
+|---|---|
+| `Router` | `Router` |
+| `MiddlewarePipeline` | `MiddlewarePipeline` |
+| `RequestFactory` | `RequestFactory` |
+| `ResponseEmitter` | `ResponseEmitter` |
+| `ExceptionMapper` | `ExceptionMapper` |
+| `ErrorRendererInterface` | `JsonErrorRenderer` |
+| `ExceptionHandlerInterface` | `ExceptionHandler` |
+| `KernelInterface` | `Kernel` |
+| `HttpApplication` | `HttpApplication` |
+
+All registered services use the shared lifetime by default.
+
+Services are resolved lazily through constructor autowiring.
+
+Registration is idempotent and preserves previously
+registered service definitions.
+
+### Customization
+
+Applications may register custom service definitions before
+invoking the provider.
+
+```php
+use Everfrost\Silverweave\Container\ServiceDefinition;
+use Everfrost\Silverweave\Error\ErrorRendererInterface;
+use Everfrost\Silverweave\Error\HtmlErrorRenderer;
+
+$registry->register(
+    ServiceDefinition::forClass(
+        ErrorRendererInterface::class,
+        HtmlErrorRenderer::class
+    )
+);
+```
+
+Debug mode is disabled by default.
+
+Applications may explicitly register a configured
+`ExceptionMapper` instance when appropriate.
+
+The provider does not depend on the Configuration module.
+
+Applications remain responsible for environment-specific
+configuration, route registration, middleware registration
+and application-specific service definitions.
+
 ## Tests
 
 Run the Application unit tests:
