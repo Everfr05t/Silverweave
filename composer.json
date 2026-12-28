@@ -41,6 +41,12 @@
             "@lint"
         ]
     },
+    "suggest": {
+        "ext-pdo": "Required when using the Database module.",
+        "ext-pdo_mysql": "Required for MySQL and MariaDB connections.",
+        "ext-pdo_pgsql": "Required for PostgreSQL connections.",
+        "ext-pdo_sqlite": "Required for SQLite connections."
+    },
     "config": {
         "sort-packages": true
     }
