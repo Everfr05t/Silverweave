@@ -14,7 +14,6 @@ use Everfrost\Silverweave\Container\ContainerInterface;
 use Everfrost\Silverweave\Container\Exception\ServiceResolutionException;
 use Everfrost\Silverweave\Container\ServiceDefinition;
 use Everfrost\Silverweave\Container\ServiceRegistry;
-use T;
 
 final class AssetServiceProvider
 {
