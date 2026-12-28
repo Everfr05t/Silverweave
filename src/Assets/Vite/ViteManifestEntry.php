@@ -14,7 +14,7 @@ final readonly class ViteManifestEntry
      * @param list<string> $imports
      * @param list<string> $dynamicImports
      */
-    public function __construct(
+    private function __construct(
         private string $key,
         private string $file,
         private array $css,
