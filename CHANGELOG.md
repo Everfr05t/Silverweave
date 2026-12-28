@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Generic asset resolution interface and immutable asset collections.
+- Vite manifest loading and dependency validation.
+- Public asset URL generation and path validation.
+- JavaScript, CSS, module preload, and associated asset resolution.
+- Recursive static dependency traversal and circular import handling.
+- Optional asset service registration and configuration integration.
+- Assets unit and integration tests.
+- Assets module documentation.
+
 ## [0.1.0-alpha.2] - Firstweave 2026-12-24
 
 ### Added
@@ -70,6 +81,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Validation of route names.
 - Invalid incoming HTTP methods now produce HTTP 400 responses.
 
-[Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.1...main
+[Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.2...main
 [0.1.0-alpha.1]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.1
 [0.1.0-alpha.2]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.2
