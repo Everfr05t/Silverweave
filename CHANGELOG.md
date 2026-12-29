@@ -20,6 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optional standard HTTP application service registration.
 - Customizable application service definitions through the Container.
 - Application service provider unit and integration tests.
+- Immutable database configuration and PDO driver validation.
+- PDO connection factory for MySQL, MariaDB, PostgreSQL, and SQLite.
+- Lazy named database connection management.
+- Transaction management with automatic commit and rollback.
+- Explicit database and transaction exceptions.
+- Optional database service registration and configuration integration.
+- Database password file support.
+- Database unit and integration tests.
+- Optional server connection integration tests.
+- Database module documentation.
 
 ## [0.1.0-alpha.2] - Firstweave 2026-12-24
 
