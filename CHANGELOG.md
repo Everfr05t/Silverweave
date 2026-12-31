@@ -30,6 +30,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Database unit and integration tests.
 - Optional server connection integration tests.
 - Database module documentation.
+- Explicit database migration contracts.
+- Immutable migration definitions and catalogs.
+- PHP migration file discovery and validation.
+- Persistent migration history through PDO.
+- Deterministic migration planning.
+- Migration history consistency validation.
+- Driver-aware migration execution.
+- Explicit non-transactional migrations.
+- Optional migration service registration and configuration integration.
+- Migration unit and integration tests.
+- Optional server migration integration tests.
+- Migration module documentation.
 
 ## [0.1.0-alpha.2] - Firstweave 2026-12-24
 

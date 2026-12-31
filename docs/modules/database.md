@@ -337,7 +337,7 @@ The Database module does not currently provide:
 - Schema management.
 
 Schema evolution is handled separately by the
-Migration module once available.
+[Migration module](migration.md).
 
 ## Testing
 
