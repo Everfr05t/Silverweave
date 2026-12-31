@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - Firstweave 2026-12-31
+
 ### Added
 
 - Generic asset resolution interface and immutable asset collections.
@@ -106,6 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Validation of route names.
 - Invalid incoming HTTP methods now produce HTTP 400 responses.
 
-[Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.2...main
+[Unreleased]: https://github.com/Everfr05t/Silverweave/compare/v0.1.0-alpha.3...main
 [0.1.0-alpha.1]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.1
 [0.1.0-alpha.2]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.2
+[0.1.0-alpha.3]: https://github.com/Everfr05t/Silverweave/releases/tag/v0.1.0-alpha.3
